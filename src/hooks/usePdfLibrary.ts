@@ -1,31 +1,4 @@
-import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '../lib/db';
-import type { PdfBookPageIndex, PdfBookRecord } from '../types/pdf-library';
-
-export function usePdfLibrary() {
-  const books = useLiveQuery(() => db.pdfBooks.orderBy('updatedAt').reverse().toArray(), []);
-  const pages = useLiveQuery(() => db.pdfBookPages.orderBy('updatedAt').reverse().toArray(), []);
-
-  async function addBook(book: PdfBookRecord) {
-    await db.pdfBooks.put(book);
-  }
-
-  async function addPages(items: PdfBookPageIndex[]) {
-    if (!items.length) return;
-    await db.pdfBookPages.bulkPut(items);
-  }
-
-  async function deleteBook(id: string) {
-    await db.pdfBooks.delete(id);
-    const pagesForBook = await db.pdfBookPages.where('bookId').equals(id).toArray();
-    await db.pdfBookPages.bulkDelete(pagesForBook.map((page) => page.id));
-  }
-
-  return {
-    books: books ?? [],
-    pages: pages ?? [],
-    addBook,
-    addPages,
-    deleteBook,
-  };
-}
+﻿import { useLiveQuery } from "dexie-react-hooks"
+import { db } from "../lib/db"
+import type {CoinUploadRecord,PdfBookPageIndex,PdfBookRecord,PdfPageSnapshot} from "../types/pdf-library"
+export function usePdfLibrary(){const books=useLiveQuery(()=>db.pdfBooks.orderBy("updatedAt").reverse().toArray(),[]);const pages=useLiveQuery(()=>db.pdfBookPages.toArray(),[]);const snapshots=useLiveQuery(()=>db.pdfPageSnapshots.toArray(),[]);const coinUploads=useLiveQuery(()=>db.coinUploads.orderBy("createdAt").reverse().toArray(),[]);async function addBook(book: PdfBookRecord){await db.pdfBooks.put(book)}async function addPages(items: PdfBookPageIndex[]){if(items.length)await db.pdfBookPages.bulkPut(items)}async function addSnapshot(snapshot: PdfPageSnapshot){await db.pdfPageSnapshots.put(snapshot)}async function toggleBookmark(pageId: string,bookmarked: boolean){await db.pdfBookPages.update(pageId,{bookmarked,updatedAt:new Date().toISOString()})}async function updatePageNotes(pageId: string,notes: string){await db.pdfBookPages.update(pageId,{notes:notes||undefined,updatedAt:new Date().toISOString()})}async function addCoinUpload(upload: CoinUploadRecord){await db.coinUploads.put(upload)}async function deleteBook(id: string){await db.pdfBooks.delete(id);const pagesForBook=await db.pdfBookPages.where("bookId").equals(id).toArray();const snapshotsForBook=await db.pdfPageSnapshots.where("bookId").equals(id).toArray();await db.pdfBookPages.bulkDelete(pagesForBook.map((page)=>page.id));await db.pdfPageSnapshots.bulkDelete(snapshotsForBook.map((snapshot)=>snapshot.id))}return {books:books??[],pages:pages??[],snapshots:snapshots??[],coinUploads:coinUploads??[],addBook,addPages,addSnapshot,toggleBookmark,updatePageNotes,addCoinUpload,deleteBook}}

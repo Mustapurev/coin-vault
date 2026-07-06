@@ -1,32 +1,7 @@
-import { PdfBookList } from '../components/reference/PdfBookList';
-import { PdfBookUploadForm } from '../components/reference/PdfBookUploadForm';
-import { usePdfLibrary } from '../hooks/usePdfLibrary';
-
-export function PdfLibraryPage() {
-  const { books, pages, addBook, addPages, deleteBook } = usePdfLibrary();
-
-  return (
-    <main className="min-h-screen bg-[#f6f1e7] px-4 py-8 text-stone-900 sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8">
-        <section className="rounded-[2rem] border border-amber-900/10 bg-[#f8f4ec] p-6 shadow-sm shadow-amber-950/5 sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-800/70">
-            PDF reference library
-          </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
-            Import full coin reference books
-          </h1>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-stone-600">
-            Store full catalog PDFs locally, extract searchable text, and prepare the library for later page snapshots and coin-image matching.
-          </p>
-        </section>
-
-        <PdfBookUploadForm onAddBook={addBook} onAddPages={addPages} />
-
-        <section>
-          <h2 className="mb-4 text-2xl font-semibold text-stone-900">Imported books</h2>
-          <PdfBookList books={books} pages={pages} onDelete={deleteBook} />
-        </section>
-      </div>
-    </main>
-  );
-}
+﻿import { PdfBookList } from "../components/reference/PdfBookList"
+import { PdfBookUploadForm } from "../components/reference/PdfBookUploadForm"
+import { PdfSearchPanel } from "../components/reference/PdfSearchPanel"
+import { PageWorkbench } from "../components/reference/PageWorkbench"
+import { CoinMatchLab } from "../components/reference/CoinMatchLab"
+import { usePdfLibrary } from "../hooks/usePdfLibrary"
+export function PdfLibraryPage(){const {books,pages,snapshots,coinUploads,addBook,addPages,addSnapshot,toggleBookmark,updatePageNotes,addCoinUpload,deleteBook}=usePdfLibrary();const bookmarkedCount=pages.filter((page)=>page.bookmarked).length;return <main className="page-shell"><div className="container"><section className="hero"><p className="eyebrow">PDF reference library</p><h1>Import, index, search, snapshot, compare</h1><p className="muted">This build is ready for deployment: upload full coin-reference PDFs, index every page locally, search across book text, bookmark important pages, save page snapshots, upload coin images, and rank snapshot matches.</p><div className="kpi-row"><div className="kpi"><div className="muted small">Books</div><div className="kpi-value">{books.length}</div></div><div className="kpi"><div className="muted small">Indexed pages</div><div className="kpi-value">{pages.length}</div></div><div className="kpi"><div className="muted small">Bookmarked pages</div><div className="kpi-value">{bookmarkedCount}</div></div><div className="kpi"><div className="muted small">Snapshots</div><div className="kpi-value">{snapshots.length}</div></div></div></section><section className="two-col"><PdfBookUploadForm onAddBook={addBook} onAddPages={addPages} onAddSnapshot={addSnapshot} /><PdfSearchPanel books={books} pages={pages} /></section><section className="three-col"><PageWorkbench books={books} pages={pages} snapshots={snapshots} onToggleBookmark={toggleBookmark} onSaveNotes={updatePageNotes} onAddSnapshot={addSnapshot} /><CoinMatchLab books={books} pages={pages} snapshots={snapshots} coinUploads={coinUploads} onAddUpload={addCoinUpload} /></section><section className="stack"><div><h2>Imported books</h2><p className="muted">Each uploaded PDF is stored locally in IndexedDB with page-level extracted text and automatic snapshots for the first pages.</p></div><PdfBookList books={books} pages={pages} snapshots={snapshots} onDelete={deleteBook} /></section></div></main>}

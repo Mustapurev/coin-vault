@@ -1,7 +1,2 @@
-import { PdfLibraryPage } from './pages/PdfLibraryPage';
-
-function App() {
-  return <PdfLibraryPage />;
-}
-
-export default App;
+﻿import { PdfLibraryPage } from './pages/PdfLibraryPage'
+export default function App() { return <PdfLibraryPage /> }
